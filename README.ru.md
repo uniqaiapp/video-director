@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img alt="video-director: Turn a one-line idea into a shot-by-shot prompt for AI video models (Kling, Veo, Sora and others), with camera, lighting and motion vocabulary." src="assets/banner.svg" width="1280" height="320">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.jpg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.jpg">
+  <img alt="video-director by UniqAI: a film strip of four storyboard frames for a latte art shot, timed 0-2s to 6-8s with the camera move under each frame" src="assets/banner-dark.jpg" width="1280">
 </picture>
 
 # video-director: промпты для ИИ-видео под Kling, Veo 3, Wan и Runway
@@ -17,6 +17,8 @@
 **На входе идея, на выходе посекундная раскадровка, собранная в промпт в формате каждой модели.**
 
 [Быстрый старт](#быстрый-старт) · [Как это работает](#как-это-работает) · [Примеры](#примеры) · [Установка](#установка) · [FAQ](#faq)
+
+<a href="https://uniqaiapp.github.io/video-director/"><img alt="Screen recording of the live storyboard builder at uniqaiapp.github.io/video-director: loading the Latte art at dawn example, switching the prompt between Kling 3.0, Veo 3, Wan 2.5 and Seedance 2.0 tabs, then copying the Kling prompt" src="assets/demo.gif" width="880"></a>
 
 </div>
 

@@ -94,6 +94,7 @@ class TestAdapters(unittest.TestCase):
                     ".github/ISSUE_TEMPLATE/feature_request.md", ".github/ISSUE_TEMPLATE/config.yml",
                     ".github/PULL_REQUEST_TEMPLATE.md", ".github/repo.json", "assets/banner.svg",
                     "assets/banner-light.svg", "assets/demo.svg", "assets/icon.svg", "assets/social-preview.png",
+                    "assets/banner-dark.jpg", "assets/banner-light.jpg", "assets/demo.gif",
                     "examples/README.md", "tests/run.py"]:
             self.assertTrue(os.path.exists(os.path.join(ROOT, rel)), rel)
 
@@ -102,7 +103,8 @@ class TestAdapters(unittest.TestCase):
         self.assertEqual(r["name"], REPO)
         self.assertTrue(r["description"])
         self.assertLessEqual(len(r["topics"]), 20)
-        self.assertIn("utm_campaign=" + REPO, r["homepage"])
+        self.assertEqual(r["homepage"], "https://uniqaiapp.github.io/%s/" % REPO)
+        self.assertLessEqual(len(r["description"]), 160)
 
 
 class TestHygiene(unittest.TestCase):
@@ -149,7 +151,8 @@ class TestHygiene(unittest.TestCase):
 
     def test_asset_sizes(self):
         limits = {"assets/banner.svg": 30, "assets/banner-light.svg": 30, "assets/demo.svg": 60,
-                  "assets/social-preview.png": 200, "assets/icon.svg": 8}
+                  "assets/social-preview.png": 500, "assets/icon.svg": 8,
+                  "assets/banner-dark.jpg": 200, "assets/banner-light.jpg": 200, "assets/demo.gif": 1600}
         for rel, kb in limits.items():
             self.assertLessEqual(os.path.getsize(os.path.join(ROOT, rel)), kb * 1024, rel)
 

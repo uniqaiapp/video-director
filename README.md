@@ -1,9 +1,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img alt="video-director: Turn a one-line idea into a shot-by-shot prompt for AI video models (Kling, Veo, Sora and others), with camera, lighting and motion vocabulary." src="assets/banner.svg" width="1280" height="320">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.jpg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.jpg">
+  <img alt="video-director by UniqAI: a film strip of four storyboard frames for a latte art shot, timed 0-2s to 6-8s with the camera move under each frame" src="assets/banner-dark.jpg" width="1280">
 </picture>
 
 # video-director: AI video prompts for Kling, Veo 3, Wan and Runway
@@ -20,11 +20,13 @@
 
 [Quickstart](#quickstart) · [How it works](#how-it-works) · [Examples](#examples) · [Install](#install) · [FAQ](#faq)
 
+<a href="https://uniqaiapp.github.io/video-director/"><img alt="Screen recording of the live storyboard builder at uniqaiapp.github.io/video-director: loading the Latte art at dawn example, switching the prompt between Kling 3.0, Veo 3, Wan 2.5 and Seedance 2.0 tabs, then copying the Kling prompt" src="assets/demo.gif" width="880"></a>
+
 </div>
 
 English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (BR)](README.pt-BR.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-AI video prompts for Kling 3.0, Veo 3, Wan 2.5, Seedance and Runway, written the way the models read them: a timed storyboard (0-2 s, 2-4 s, ...) with one camera move per beat, a lens, a light setup, a sentence of motion physics, three layers of sound and a short negative list, then rendered per model with its length limit, negative-prompt handling and audio support applied. Works for text-to-video and image-to-video. It ships as a Claude Code skill, a Cursor rule and a Codex / `AGENTS.md` snippet, plus a stdlib Python script you can run without any agent.
+video-director is a free, open-source AI video prompt builder for Kling 3.0, Veo 3, Wan 2.5, Seedance 2.0 and Runway Gen-4. It turns a one-line idea into a timed storyboard (0-2 s, 2-4 s, ...) with one camera move per beat, a lens, a light setup, a sentence of motion physics, three layers of sound and a short negative list, then renders that storyboard as a prompt in each model's own format, with the model's length limit, negative-prompt handling and audio support applied. It works for text-to-video and image-to-video, runs in the browser or as a zero-dependency Python script, and ships as a Claude Code skill, a Cursor rule and a Codex / `AGENTS.md` snippet. MIT licence.
 
 | **Storyboard first** | **Per-model rendering** | **Vocabulary that works** |
 |:---|:---|:---|
