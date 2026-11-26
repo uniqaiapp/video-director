@@ -16,6 +16,8 @@
 
 **Idea in, second-by-second storyboard out, rendered as a prompt in each model's own shape.**
 
+▶ **Try it in your browser:** https://uniqaiapp.github.io/video-director/
+
 [Quickstart](#quickstart) · [How it works](#how-it-works) · [Examples](#examples) · [Install](#install) · [FAQ](#faq)
 
 </div>
@@ -27,6 +29,18 @@ AI video prompts for Kling 3.0, Veo 3, Wan 2.5, Seedance and Runway, written the
 | **Storyboard first** | **Per-model rendering** | **Vocabulary that works** |
 |:---|:---|:---|
 | The script scaffolds a beat grid and refuses to render until every slot is filled and the timeline adds up. | One storyboard becomes a Kling multi-shot prompt, a Veo single take with quoted dialogue, an 800-character Wan prompt, numbered Seedance shots or a positive-only Runway prompt. | Eight reference tables (camera, lens, light, physics, sound, negatives, model limits, format) that the agent and the `vocab` command pull from. |
+
+## Start here
+
+| You want to | Go to |
+|---|---|
+| Build a storyboard in the browser, no install | [uniqaiapp.github.io/video-director](https://uniqaiapp.github.io/video-director/) |
+| The exact prompt format for one model | [Kling 3.0](https://uniqaiapp.github.io/video-director/models/kling/) · [Veo 3](https://uniqaiapp.github.io/video-director/models/veo/) |
+| Run it from a terminal | [Quickstart](#quickstart) |
+| Add it to Claude Code, Cursor or Codex | [Install](#install) |
+| Generate the clip | [UniqAI text-to-video](https://uniqai.app/video/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=video-director) |
+
+Sister project: [HablaMusic](https://github.com/hablamusic) for AI music.
 
 ## Quickstart
 
