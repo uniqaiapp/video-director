@@ -307,24 +307,27 @@
     return w;
   }
 
+  // display layer: the table keeps storyboard.py's label; the site shows a friendlier one
+  function dn(x) { return String(x).split("Generic (any model)").join("Other models"); }
+
   function panelHtml(board, model) {
     var m = D.models[model], r = render(board, model), c = checkBoard(board, model), len = clen(r.prompt), h = "";
     var over = m.prompt_max && len > m.prompt_max;
-    var lim = m.prompt_max ? " / " + m.prompt_max + " characters" : (m.prompt_soft ? " characters (soft limit ~" + m.prompt_soft + ")" : " characters");
-    h += '<div class="vd-row"><h3>Prompt for ' + esc(m.label) + '</h3><span class="vd-count' + (over ? " bad" : "") + '">' + len + lim + '</span></div>';
+    var lim = m.prompt_max ? " / " + m.prompt_max + " chars" : (m.prompt_soft ? " chars (soft limit ~" + m.prompt_soft + ")" : " chars");
+    h += '<div class="vd-row"><h3>Prompt for ' + esc(dn(m.label)) + '</h3></div>';
     h += '<pre id="vd-prompt" tabindex="0">' + esc(r.prompt) + '</pre>';
-    h += '<p class="vd-actions"><button type="button" class="btn btn-sm btn-copy" data-copy="vd-prompt" data-kind="prompt" data-model="' + model + '" data-label="Copy prompt">Copy prompt</button></p>';
+    h += '<p class="vd-actions"><button type="button" class="btn btn-sm btn-copy" data-copy="vd-prompt" data-kind="prompt" data-model="' + model + '" data-label="Copy prompt">Copy prompt</button><span class="vd-count' + (over ? " bad" : "") + '">' + len + lim + '</span></p>';
     if (m.negative === "field") {
       var nl = clen(r.negative), nover = m.negative_max && nl > m.negative_max;
       h += '<div class="vd-row"><h3>Negative prompt field</h3><span class="vd-count' + (nover ? " bad" : "") + '">' + nl + (m.negative_max ? " / " + m.negative_max : "") + ' characters</span></div>';
       h += '<pre id="vd-negative" tabindex="0">' + esc(r.negative || "(empty)") + '</pre>';
       if (r.negative) h += '<p class="vd-actions"><button type="button" class="btn btn-sm btn-ghost btn-copy" data-copy="vd-negative" data-kind="negative" data-model="' + model + '" data-label="Copy negative">Copy negative</button></p>';
     }
-    if (r.notes.length) h += '<h3>Notes</h3><ul class="vd-notes">' + r.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>";
-    var items = c.errors.map(function (e) { return '<li class="vd-err"><b>Does not fit</b> ' + esc(e) + "</li>"; })
-      .concat(c.warns.map(function (e) { return '<li class="vd-warn"><b>Check</b> ' + esc(e) + "</li>"; }))
-      .concat(emptyWarnings(board).map(function (e) { return '<li class="vd-warn"><b>Empty</b> ' + esc(e) + "</li>"; }));
-    h += "<h3>Checks</h3>" + (items.length ? '<ul class="vd-checks">' + items.join("") + "</ul>" : '<p class="vd-ok">No problems found for ' + esc(m.label) + ".</p>");
+    if (r.notes.length) h += '<h3>Notes</h3><ul class="vd-notes">' + r.notes.map(function (n) { return "<li>" + esc(dn(n)) + "</li>"; }).join("") + "</ul>";
+    var items = c.errors.map(function (e) { return '<li class="vd-err"><b>\u2715 Does not fit</b> ' + esc(dn(e)) + "</li>"; })
+      .concat(c.warns.map(function (e) { return '<li class="vd-warn"><b>! Check</b> ' + esc(dn(e)) + "</li>"; }))
+      .concat(emptyWarnings(board).map(function (e) { return '<li class="vd-warn"><b>! Empty</b> ' + esc(e) + "</li>"; }));
+    h += "<h3>Checks</h3>" + (items.length ? '<ul class="vd-checks">' + items.join("") + "</ul>" : '<p class="vd-ok">No problems found for ' + esc(dn(m.label)) + ".</p>");
     return h;
   }
 
@@ -335,6 +338,8 @@
       var c = checkBoard(board, k), t = document.querySelector('.vd-tab[data-model="' + k + '"]');
       t.classList.toggle("has-err", c.errors.length > 0);
       t.classList.toggle("has-warn", !c.errors.length && c.warns.length > 0);
+      var lab = dn(D.models[k].label), st = c.errors.length ? "does not fit this storyboard" : (c.warns.length ? "worth a check" : "no problems");
+      t.title = lab + ": " + st; t.setAttribute("aria-label", lab + ": " + st);
     });
   }
   function scheduleRender() {

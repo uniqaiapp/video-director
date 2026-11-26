@@ -6,6 +6,7 @@
 
 - [Storyboard builder](https://uniqaiapp.github.io/video-director/): the in-browser tool, with a Kling prompt prefilled
 - [Examples](https://uniqaiapp.github.io/video-director/examples/): 12 finished storyboards
+- [Models](https://uniqaiapp.github.io/video-director/models/): prompt, negative, audio and clip-length limits for five formats side by side
 - [Kling 3.0 prompt format](https://uniqaiapp.github.io/video-director/models/kling/): what the formatter does and all examples in that format
 - [Veo 3 / 3.1 prompt format](https://uniqaiapp.github.io/video-director/models/veo/): what the formatter does and all examples in that format
 - [Wan 2.5 prompt format](https://uniqaiapp.github.io/video-director/models/wan/): what the formatter does and all examples in that format
@@ -34,4 +35,4 @@
 
 ## Run a prompt
 
-- [UniqAI text-to-video](https://uniqai.app/video/text-to-video?utm_source=github&utm_medium=llms&utm_campaign=video-director): Kling 3.0, Veo 3 and Wan 2.5 in the browser
+- [UniqAI text-to-video](https://uniqai.app/video/text-to-video?utm_source=github&utm_medium=llms&utm_campaign=video-director): Kling 3.0 and Veo 3 in the browser

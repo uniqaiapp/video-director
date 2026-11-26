@@ -18,7 +18,7 @@ class SiteTests(unittest.TestCase):
     def test_page_count_and_seo(self):
         files = vd.render_all()
         pages = [k for k in files if k.endswith("index.html")]
-        self.assertEqual(len(pages), 19)
+        self.assertEqual(len(pages), 20)
         titles, descs = set(), set()
         for k in pages:
             h = files[k]
@@ -36,6 +36,23 @@ class SiteTests(unittest.TestCase):
         for k, h in vd.render_all().items():
             for u in re.findall(r'href="(https://uniqai\.app[^"]*)"', h):
                 self.assertIn("utm_campaign=video-director", u, k)
+
+    def test_no_claim_that_uniqai_runs_wan_seedance_runway(self):
+        models = r"(Wan|Seedance|Runway)"
+        bad = [r"UniqAI[^.|]*\b(runs|offers|hosts|supports|has)\b[^.|]*\b%s\b" % models,
+               r"\b%s\b[^.|]*\bon UniqAI\b" % models,
+               r"\b(runs|offers|hosts)\b[^.|]*\b%s\b[^.|]*UniqAI" % models]
+        for k, h in vd.render_all().items():
+            if not (k.endswith(".html") or k.endswith(".txt")):
+                continue
+            text = re.sub(r"<[^>]+>", "|", h)
+            for pat in bad:
+                self.assertIsNone(re.search(pat, text), (k, pat))
+
+    def test_no_bad_articles(self):
+        for k, h in vd.render_all().items():
+            self.assertIsNone(re.search(r"\ba (8|11|18)[- ]", h), k)
+            self.assertNotIn("to to", h, k)
 
     def test_js_matches_python(self):
         node = shutil.which("node")
