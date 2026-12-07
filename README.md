@@ -241,6 +241,8 @@ Issues and pull requests are welcome. Keep changes small and include a storyboar
 
 Code and examples: [MIT](LICENSE). The vocabulary in `references/`: CC BY 4.0, attribution "UniqAI, github.com/uniqaiapp/video-director". © UniqAI
 
+Which paths are MIT and which are CC BY 4.0: see [NOTICE](NOTICE).
+
 ---
 
 <div align="center">
